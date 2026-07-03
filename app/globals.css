@@ -1,0 +1,170 @@
+/* IRON DISTRICT design system */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  /* IRON DISTRICT — brutalist black / off-white / electric orange */
+  --background: oklch(0.13 0 0);
+  --foreground: oklch(0.96 0.005 90);
+  --card: oklch(0.17 0 0);
+  --card-foreground: oklch(0.96 0.005 90);
+  --popover: oklch(0.17 0 0);
+  --popover-foreground: oklch(0.96 0.005 90);
+  --primary: oklch(0.68 0.21 41);
+  --primary-foreground: oklch(0.13 0 0);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: oklch(0.96 0.005 90);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --accent: oklch(0.68 0.21 41);
+  --accent-foreground: oklch(0.13 0 0);
+  --destructive: oklch(0.6 0.24 27);
+  --border: oklch(1 0 0 / 14%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.68 0.21 41);
+  --radius: 0rem;
+}
+
+/* Konami code easter egg — BEAST MODE */
+.beast-mode {
+  --primary: oklch(0.6 0.25 27);
+  --accent: oklch(0.6 0.25 27);
+  --ring: oklch(0.6 0.25 27);
+  --background: oklch(0.09 0.01 27);
+  --card: oklch(0.14 0.015 27);
+  --popover: oklch(0.14 0.015 27);
+}
+.beast-mode body {
+  animation: beast-pulse 2.4s ease-in-out infinite;
+}
+@keyframes beast-pulse {
+  0%, 100% { filter: contrast(1); }
+  50% { filter: contrast(1.08) saturate(1.15); }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+
+/* Grain texture overlay */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 0.9s steps(4) infinite;
+}
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(-1%, 2%); }
+  100% { transform: translate(2%, -1%); }
+}
+
+/* Diagonal section clips */
+.clip-diagonal {
+  clip-path: polygon(0 4vw, 100% 0, 100% calc(100% - 4vw), 0 100%);
+}
+.clip-diagonal-reverse {
+  clip-path: polygon(0 0, 100% 4vw, 100% 100%, 0 calc(100% - 4vw));
+}
+
+/* Outlined display text */
+.text-stroke {
+  -webkit-text-stroke: 1.5px var(--foreground);
+  color: transparent;
+}
+.text-stroke-primary {
+  -webkit-text-stroke: 1.5px var(--primary);
+  color: transparent;
+}
+
+/* Hide native cursor when custom cursor is active (pointer devices only) */
+@media (pointer: fine) {
+  .custom-cursor-active,
+  .custom-cursor-active a,
+  .custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee-x var(--marquee-duration, 30s) linear infinite;
+}
+
+/* Slow ken burns for hero media */
+@keyframes ken-burns {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.08) translate(-1%, 1%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+.animate-ken-burns {
+  animation: ken-burns 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after,
+  .animate-marquee,
+  .animate-ken-burns,
+  .beast-mode body {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
